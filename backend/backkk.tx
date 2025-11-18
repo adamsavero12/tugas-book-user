@@ -1,0 +1,65 @@
+import express from "express";
+import { buku } from "./data/buku.js";
+import { Users } from "./data/Users.js";
+
+const app = express();
+app.use(express.json());
+
+// Menggunakan Method GET
+app.get("/users/:id", function (req, res) {
+  res.status(200).json({ msg: "Succes", data: Users });
+});
+
+app.get("/buku/:id", function (req, res) {
+  res.status(200).json({ msg: "Succes", data: buku });
+});
+
+// Menggunakan Method POST
+app.post("/buku", function (req, res) {
+  const { nama, ISBN } = req.body;
+  buku.push({
+    id: buku.length + 1,
+    namaBuku: nama,
+    ISBN: ISBN,
+  });
+
+  res.status(201).json({
+    msg: "book was created",
+    data: buku,
+  });
+});
+
+// Menggunakan Method PUT
+app.put("/buku/:id", (req, res) => {
+  const { id } = req.params;
+  const { nama, ISBN } = req.body;
+
+  const index = buku.findIndex((item) => item.id == id);
+
+  if (index === -1) {
+    return res.status(404).json({ msg: Terjadi Kesalahan });
+  }
+
+  buku[index] = {
+    id: Number(id),
+    nama,
+    ISBN: ISBN,
+  };
+
+  res.status(200).json({
+    msg: `buku telah Diganti ${nama} Dan ISBN telah diganti ${ISBN} `,
+  });
+});
+
+// Menggunakan Method DELETE
+app.delete("/users/:id", function (req, res) {
+  const { id } = req.params;
+  let index = id - 1;
+  buku.splice(index, 1);
+
+  res.status(200).json({ msg: data sudah dihapus });
+});
+
+app.listen(3000, function () {
+  console.log("Pesan Ini Jalan Di Port 3000");
+});

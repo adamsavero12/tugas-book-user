@@ -4,10 +4,10 @@ const app = express()
 app.use(express.json())
 
 let dataDummy = [
-    { id: 1, nama: "adam" },
-    { id: 2, nama: "apan" },
-    { id: 3, nama: "arpiup" },
-    { id: 4, nama: "DASUTIN" },
+    { id: 1, nama: "" },
+    { id: 2, nama: "" },
+    { id: 3, nama: "" },
+    { id: 4, nama: "" },
 ]
 
 //MENGGUNAKAN METHOD GET
